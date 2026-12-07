@@ -710,26 +710,47 @@ wireguard
 
 #### Tar 用法
 
+常用操作：
+
 ```bash
-# 压缩当前路径
-tar -zcvf dir.tar.gz ./
-# 指定路径解压
+# 打包并 gzip 压缩目录
+tar -zcvf dir.tar.gz dir/
+# 解压 gzip 压缩归档到指定目录（目录需已存在）
 tar -zxvf dir.tar.gz -C dir/
 
-# 从文件 foo 和 bar 创建归档文件 archive.tar。
-tar -cf archive.tar foo bar
-# 从归档文件 archive.tar 中提取所有文件。
-tar -xf archive.tar
-
-
-# 参数含义：
-# -z: 使用gzip压缩格式
-# -j: 使用bzip2压缩格式
-# -c: 创建压缩文件
-# -x: 解压压缩文件
-# -v: 显示操作过程
-# -f: 要操作的文件
+# 列出归档内容，不解压
+tar -tvf dir.tar.gz
 ```
+
+其他用法：
+
+```bash
+# 打包并 xz 压缩
+tar -cJvf dir.tar.xz dir/
+# 提取归档（压缩格式可自动识别）
+tar -xf dir.tar.xz
+
+# 仅打包，不压缩
+tar -cf archive.tar foo bar
+
+# 自动按后缀选择压缩格式（GNU tar）
+tar -acf dir.tar.xz dir/
+```
+
+参数含义：
+
+| 分类 | 参数 | 含义 |
+| --- | --- | --- |
+| 压缩格式 | `-z` | 使用 gzip（.tar.gz / .tgz） |
+| 压缩格式 | `-j` | 使用 bzip2 |
+| 压缩格式 | `-J` | 使用 xz（.tar.xz） |
+| 压缩格式 | `-a` | 按后缀自动选择压缩格式（GNU tar） |
+| 功能 | `-c` | 创建归档 |
+| 功能 | `-x` | 提取归档内容 |
+| 功能 | `-t` | 列出归档内容，不解压 |
+| 功能 | `-C` | 切换到指定目录（须已存在） |
+| 功能 | `-v` | 显示处理过程 |
+| 功能 | `-f` | 指定归档文件名，须紧跟文件名 |
 
 #### 7z 用法
 
