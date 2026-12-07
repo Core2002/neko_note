@@ -960,6 +960,25 @@ git rebase --root --exec 'git commit --amend --no-edit -S'
 git log --graph --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %C(white)%an%C(reset)%C(bold yellow)%d%C(reset) %C(dim white)- %s%C(reset)' --all 
 ```
 
+### Commit Message 规范
+
+| 前缀 | 用途 |
+| --- | --- |
+| `✨ Feat:` | 新增功能或内容 |
+| `🔧 Fix:` | 修复错误或缺陷 |
+| `♻️ Refactor:` | 重构，行为不变 |
+| `⚡ Perf:` | 性能优化 |
+| `🎨 Style:` | 纯格式改动 |
+| `📝 Docs:` | 文档说明 |
+| `✅ Test:` | 测试 |
+| `👷 Chore:` | 构建、依赖、配置、杂务 |
+| `🔥 Remove:` | 删除内容或文件 |
+| `🎉 Init:` | 首次提交 |
+
+选取顺序：首次提交 → 删除 → 修复错误 → 新增 → 重构/格式 → 按文件类型 → 兜底 `Chore`。
+
+一次提交只用一个前缀；多模块可加 scope（如 `Feat(auth)`），破坏性变更加 `!`（如 `Refactor!`）。
+
 ## GDScript
 
 ### 跳跃按钮
