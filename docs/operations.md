@@ -612,15 +612,16 @@ Neovim 依赖系统底层的剪贴板工具。
 ### Termux 配置 Nerd 字体
 
 ```bash
-pkg update && pkg install curl unzip -y
+pkg update && pkg install curl -y
 
 mkdir -p ~/.termux
+mkdir -p "$TMPDIR/JetBrainsMono"
 
 curl -fL \
-  https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip \
-  -o "$TMPDIR/JetBrainsMono.zip"
+  https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz \
+  -o "$TMPDIR/JetBrainsMono.tar.xz"
 
-unzip -o "$TMPDIR/JetBrainsMono.zip" -d "$TMPDIR/JetBrainsMono"
+tar -xJvf "$TMPDIR/JetBrainsMono.tar.xz" -C "$TMPDIR/JetBrainsMono"
 
 cp "$TMPDIR/JetBrainsMono/JetBrainsMonoNerdFontMono-Regular.ttf" \
   ~/.termux/font.ttf
