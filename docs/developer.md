@@ -969,7 +969,7 @@ git log --graph --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%
 | `♻️ Refactor:` | 重构，行为不变 |
 | `⚡ Perf:` | 性能优化 |
 | `🎨 Style:` | 纯格式改动 |
-| `📝 Docs:` | 文档说明 |
+| `📝 Docs:` | 文档说明（纯文档仓库不使用） |
 | `✅ Test:` | 测试 |
 | `👷 Chore:` | 构建、依赖、配置、杂务 |
 | `🔥 Remove:` | 删除内容或文件 |
@@ -978,6 +978,8 @@ git log --graph --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%
 选取顺序：首次提交 → 删除 → 修复错误 → 新增 → 重构/格式 → 按文件类型 → 兜底 `Chore`。
 
 一次提交只用一个前缀；多模块可加 scope（如 `Feat(auth)`），破坏性变更加 `!`（如 `Refactor!`）。
+
+纯文档仓库（如本仓库）不使用 `📝 Docs`：新增章节走 `Feat`，修正错漏走 `Fix`，调整结构走 `Refactor`。
 
 ## GDScript
 
