@@ -16,7 +16,7 @@
 
 ## AI 笔记
 
-AI 应用层的折腾记录：模型格式转换 (TensorFlow → ONNX → NCNN)、Stable Diffusion 的 ControlNet 插件安装，以及调试时保存的提示词示例。如果网络受限，记得先看 [运维笔记里的镜像配置](./operations.md#huggingface)。整理在 [artificial_intelligence.md](artificial_intelligence.md)。
+AI 方向的笔记以 .ipynb 为主，说明、代码与运行结果保存在同一文档中，可重复执行和验证。见 [artificial_intelligence.md](artificial_intelligence.md) 与 [AI-Notebook](https://github.com/Core2002/AI-Notebook) 仓库。
 
 ## 怎么记、怎么找
 
