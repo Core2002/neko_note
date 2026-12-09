@@ -508,6 +508,19 @@ docker logs hbbs
 
 ### 网络配置
 
+#### Arch 配置源
+
+```
+# 使用 reflector 自动生成镜像列表
+sudo reflector --country China --protocol https --age 6 --sort rate --save /etc/pacman.d/mirrorlist
+```
+
+```bash
+# 补充源
+# sudo nvim /etc/pacman.d/mirrorlist
+Server = https://geo.mirror.pkgbuild.com/$repo/os/$arch
+```
+
 #### Windows 下各种二进制软件包
 
 [阿里云二进制镜像站](https://registry.npmmirror.com/binary.html)
