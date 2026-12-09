@@ -1207,26 +1207,35 @@ sudo apt-key adv --refresh-keys --keyserver keyserver.ubuntu.com
 
 需要的组件有：`fcitx5` `fcitx5-chinese-addons` `fcitx5-configtool`
 
-openSUSE Tumbleweed 示例 (其他发行版请手动安装上面三个组件)：
+openSUSE Tumbleweed 示例 (其他发行版请核对上面三个组件，必要时手动安装)：
 
 ```bash
 sudo zypper in fcitx5
 ```
 
-写环境变量
+安装 Fcitx 5 之后并不能立即使用，需要配置您希望使用的输入法。（此步骤不需要重启 Fcitx 5 或重启系统）
 
-```bash
-nano /etc/profile
-```
+1. 打开系统设置
+2. 选择语言与区域设置
+3. 选择输入法
+4. 点击右下角的添加输入法按钮，进入可用输入法列表
+5. 在输入法列表中选择您想使用的输入法，比如拼音
+6. 点击右下角添加按钮，返回上一级界面
+7. 点击右下角应用按钮，让配置生效
 
-将下面代码块添加到末尾
+Fcitx 在 X11 安装后即能够自动启动，但是在 Wayland 中不能
 
-```bash
-# fcitx
-export GTK_IM_MODULE=fcitx
-export QT_IM_MODULE=fcitx
-export XMODIFIERS="@im=fcitx"
-```
+在 Wayland 中配置 Fcitx 5 自启动方法是：
+
+1. 打开系统设置
+2. 选择输入设备
+3. 选择虚拟键盘
+4. 选择Fcitx 5
+5. 点击右下角的应用按钮
+6. 重启系统
+
+> ⚠️ 现在已 *无需* 填写环境变量
+
 
 ### Openssl111 旧版本安装
 
