@@ -1,5 +1,64 @@
 # Developer
 
+## AstroNvim 工作载荷
+
+```lua
+--- ~/.config/nvim/lua/community.lua 根据需求选择性配置
+return {
+  "AstroNvim/astrocommunity",
+
+  -- ==========================================
+  --  云原生运维 & 基础设施即代码 (IaC)
+  -- ==========================================
+  { import = "astrocommunity.pack.docker" },      -- Dockerfile & Compose
+  { import = "astrocommunity.pack.yaml" },        -- K8s / CI/CD 配置核心
+  -- { import = "astrocommunity.pack.helm" },        -- Kubernetes Helm Charts
+  -- { import = "astrocommunity.pack.terraform" },   -- 基础设施编排
+  -- { import = "astrocommunity.pack.ansible" },     -- 自动化运维
+  { import = "astrocommunity.pack.bash" },        -- Shell 脚本与 shellcheck
+  { import = "astrocommunity.pack.go" },          -- 云原生组件开发主力语言
+  -- { import = "astrocommunity.pack.ps1" },
+
+  -- ==========================================
+  --  全栈 Web 开发 & 数据库
+  -- ==========================================
+  { import = "astrocommunity.pack.typescript" },  -- JS / TS / React / Next.js
+  { import = "astrocommunity.pack.html-css" },    -- HTML / CSS / Emmet
+  { import = "astrocommunity.pack.tailwindcss" }, -- Tailwind 类名补全与颜色预览
+  { import = "astrocommunity.pack.vue" },         -- Vue 3 / Nuxt
+  { import = "astrocommunity.pack.astro" },       -- 现代静态/全栈框架
+  { import = "astrocommunity.pack.prisma" },      -- 数据库 ORM 模型
+  { import = "astrocommunity.pack.sql" },         -- SQL 查询与格式化
+  { import = "astrocommunity.pack.java" },        -- 企业级后端 (含 Lombok)
+  { import = "astrocommunity.pack.kotlin" },
+  { import = "astrocommunity.pack.rust" },        -- 高性能后端 / WebAssembly
+  { import = "astrocommunity.pack.svelte" },
+  -- { import = "astrocommunity.pack.cs" },
+  -- { import = "astrocommunity.pack.php" },
+  -- { import = "astrocommunity.pack.swift" },
+  -- { import = "astrocommunity.pack.dart" },
+
+  -- ==========================================
+  --  数据科学 & 学术分析
+  -- ==========================================
+  { import = "astrocommunity.pack.python" },      -- 数据分析与 AI 核心 (Pyright + Ruff)
+  -- { import = "astrocommunity.pack.r" },           -- 统计分析 (需本机装有 R)
+  { import = "astrocommunity.pack.julia" },       -- 高性能科学计算 (需本机装有 Julia)
+  { import = "astrocommunity.pack.markdown" },    -- 技术文档与笔记
+  -- { import = "astrocommunity.pack.typst" },       -- 现代化轻量排版 (比 LaTeX 更快)
+  -- { import = "astrocommunity.pack.latex" },
+  { import = "astrocommunity.pack.cpp" },
+
+  -- ==========================================
+  --  通用数据格式 & 编辑器配置
+  -- ==========================================
+  { import = "astrocommunity.pack.json" },
+  { import = "astrocommunity.pack.toml" },
+  { import = "astrocommunity.pack.lua" },
+  -- import/override with your plugins folder
+}
+```
+
 ## Maven
 
 ### Maven 配置腾讯云镜像
