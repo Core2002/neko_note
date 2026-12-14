@@ -622,6 +622,35 @@ Neovim 依赖系统底层的剪贴板工具。
 
 你也可以在 Neovim 中输入命令 :checkhealth，找到 Clipboard (optional) 一项进行检查。
 
+### Vim 显示行号
+
+开启
+
+```bash
+# 绝对行号
+:set nu
+
+# 相对行号
+:set rnu
+```
+
+关闭
+
+```bash
+# 关闭绝对行号
+:set nonu
+
+# 关闭相对行号
+:set nornu
+```
+
+配置持久化
+
+```bash
+# 写入 ~/.vimrc
+set number
+```
+
 ### Termux 配置 Nerd 字体
 
 ```bash
