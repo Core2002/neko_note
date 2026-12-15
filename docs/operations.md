@@ -634,6 +634,18 @@ Neovim 依赖系统底层的剪贴板工具。
 
 你也可以在 Neovim 中输入命令 :checkhealth，找到 Clipboard (optional) 一项进行检查。
 
+### Vim 粘贴模式
+
+在粘贴代码到 Vim 时，自动缩进功能和括号匹配功能导致排版层层叠加、括号匹配错乱，须开启粘贴模式后再进行粘贴
+
+```bash
+# 开启粘贴模式
+:set paste
+
+# 关闭粘贴模式
+:set nopaste
+```
+
 ### Vim 显示行号
 
 开启
