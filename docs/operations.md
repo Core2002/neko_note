@@ -146,25 +146,27 @@ docker build -t zulu-jdk:21 21/jdk/debian/
 docker build -t zulu-jdk:25 25/jdk/debian/
 ```
 
-### 一键构建 Gradle 项目
+### 一键构建 Maven / Gradle 项目
 
 ```bash
-# 使用Wrapper
+# 使用 Maven Wrapper
 docker run -it \
   --rm \
   --network=host \
   -v $(pwd):/pwd \
+  -v m2:/root/.m2 \
   -w /pwd \
   azul/zulu-openjdk:21.0.3-jdk \
-  /bin/bash -c './gradlew shadowJar'
+  /bin/bash -c './mvnw package'
 ```
 
 ```bash
-# 使用外部Gradle
+# 使用外部 Gradle
 docker run -it \
   --rm \
   --network=host \
   -v $(pwd):/pwd \
+  -v g2:/root/.gradle \
   -w /pwd \
   gradle:8.8.0-jdk21 \
   /bin/bash -c 'gradle shadowJar'
