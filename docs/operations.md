@@ -134,6 +134,18 @@ docker run -i -t \
 
 > <https://hub.docker.com/r/continuumio/miniconda3>
 
+### 构建 Zulu JDK 镜像
+
+```bash
+git clone https://github.com/AzulSystems/azul-zulu-images && cd azul-zulu-images/
+
+docker build -t zulu-jdk:8 8/jdk/debian/
+docker build -t zulu-jdk:11 11/jdk/debian/
+docker build -t zulu-jdk:17 17/jdk/debian/
+docker build -t zulu-jdk:21 21/jdk/debian/
+docker build -t zulu-jdk:25 25/jdk/debian/
+```
+
 ### 一键构建 Gradle 项目
 
 ```bash
