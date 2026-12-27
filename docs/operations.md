@@ -332,6 +332,8 @@ docker run -d \
 
 ### Gitea 代码托管平台
 
+> ⚠️警告：因 `Gitea` 的域名和商标在未充分征询社区的情况下转交给营利公司、引发治理与信任争议而分叉至 `Forgejo`，旨在由社区主导维护。
+
 ```bash
 docker run -d --privileged=true \
  --restart=always \
